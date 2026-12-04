@@ -1,6 +1,6 @@
 ---
 name: knotbane
-description: Use Knotbane to measure and improve cyclomatic complexity or tangled control flow in PHP code.
+description: Use when the user mentions Knotbane or asks to measure, review, or reduce cyclomatic complexity or tangled control flow in PHP.
 ---
 
 # Knotbane
@@ -11,7 +11,7 @@ Use Knotbane as a review signal. The goal is code that is easier to understand a
 
 1. Before editing, choose the smallest analysis scope that covers every PHP code unit whose branching may change, including units that may receive decisions moved from elsewhere. Exclude unrelated hotspots unless the user requests broader work.
 
-2. Run the project-installed `vendor/bin/knotbane` when available. Otherwise, run Knotbane through CPX with `cpx adiachenko/knotbane`. Use CPX's default cache unless the execution environment restricts home-directory writes. If it does, set `CPX_HOME` to a writable temporary directory supplied by the environment before the first invocation. Handle CPX cache restrictions this way rather than requesting broader filesystem access. Invoke the selected command on that scope with JSON output and a minimum cyclomatic complexity of 5. Keep the invocation, diagnostics, and findings as the baseline. Exit status 0 means the analysis succeeded, not that the complexity is acceptable. Resolve analysis failures before relying on the comparison.
+2. Run `vendor/bin/knotbane` when available, otherwise `cpx adiachenko/knotbane`. If home-directory writes are restricted, set `CPX_HOME` to a writable temporary directory rather than requesting broader filesystem access. Invoke it on the scope with JSON output and a minimum cyclomatic complexity of 5, keeping the invocation, diagnostics, and findings as the baseline. Exit status 0 means the analysis succeeded, not that complexity is acceptable. Resolve analysis failures before comparing.
 
 3. Interpret every task-relevant finding:
 
@@ -25,7 +25,7 @@ Use Knotbane as a review signal. The goal is code that is easier to understand a
 
 6. Preserve behavior. Protect affected branch outcomes with tests. Run relevant tests and project checks, then rerun the same Knotbane invocation.
 
-7. If branching moved beyond the original scope, compare the expanded scope against its pre-edit baseline. Otherwise, call the comparison incomplete.
+7. If branching moved beyond the original scope, compare the expanded scope against its pre-edit baseline, or report the comparison as incomplete.
 
 ## When complexity above 6 may remain
 
@@ -33,13 +33,6 @@ For each task-relevant code unit that remains above 6, establish that its branch
 
 Keep this evaluation internal unless the user asks for the details. If a code unit remains above 6, report only its name, final complexity, and a one-sentence reason.
 
-## Completion
+## Reporting
 
-Call the work complete only when:
-
-- Successful, comparable Knotbane reports account for every task-relevant code unit.
-- Every unit at CC 5–6 was actively evaluated, and every unit above 6 was reduced or meets the evidence standard above.
-- Any refactor made the affected design simpler as a whole, and relevant tests and project checks pass.
-- The final response briefly states the analysis scope, before-and-after result when code changed, the simplification or no-change outcome, and verification performed.
-
-Otherwise, state what remains incomplete.
+In the final response, briefly state the analysis scope, before-and-after result when code changed, simplification or no-change outcome, verification performed, and anything left incomplete.
